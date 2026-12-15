@@ -10,6 +10,16 @@ let renderer, scene, root, queue = Promise.resolve();
 
 const isLink = (a) => a.kind !== 'model' && (a.shape === 'torus' || a.shape === 'ring' || /link|ring|loop|chain|hook/i.test(a.name || ''));
 
+// Like box.expandByObject, but ignores glow halos (sprites): a big soft glow would otherwise shrink the charm in its icon.
+function expandNoHalo(box, obj) {
+  obj.updateWorldMatrix(true, true);
+  obj.traverse((c) => {
+    if (c.isSprite || !c.geometry) return;
+    if (!c.geometry.boundingBox) c.geometry.computeBoundingBox();
+    if (c.geometry.boundingBox) box.union(c.geometry.boundingBox.clone().applyMatrix4(c.matrixWorld));
+  });
+}
+
 function init() {
   if (renderer) return;
   renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true });
@@ -41,7 +51,7 @@ async function render(raw) {
   for (const sk of view.skins || []) { sk.obj.traverse((o) => { if (o.isSkinnedMesh && o.skeleton) o.skeleton.update(); }); box.expandByObject(sk.obj, true); }   // skinned ragdolls: frame the whole body
   for (const a of (focus.length ? focus : all)) {
     const o = view.attObjects.get(a.id);
-    if (o) box.expandByObject(o);
+    if (o) expandNoHalo(box, o);
   }
   if (RC.isParticles(rig)) for (const q of sim.parts) if (q.on) { box.expandByPoint(q.pos); }
   let url = '';

@@ -1,7 +1,7 @@
 {
   "name": "cursor-rig",
   "productName": "Cursor Rig",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "description": "Hang a physics-simulated chain or rig from your mouse cursor, with a 3D rig editor.",
   "main": "main.js",
   "author": "bw",

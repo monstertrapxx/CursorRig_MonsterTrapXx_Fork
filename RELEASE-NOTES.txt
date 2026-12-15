@@ -1,4 +1,4 @@
-First public release. Fixes: the macOS app would not open on Apple Silicon, and the menu buttons did nothing.
+Menu icons for glowing cursorchains are now bigger (the glow no longer shrinks the charm).
 
 - Cursorchains, cursorbits and cursor emitters hang from, orbit and drift off your mouse cursor, with a 3D rig editor.
 - Nothing is pre-loaded: import the .crig collection attached to this release (or your own .crig files).
