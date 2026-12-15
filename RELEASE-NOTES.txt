@@ -1,4 +1,4 @@
-Diagnostic build: glowing charms show a small measurement label on their menu icon (temporary).
+Charms with a glow (like Pahilolo) now show at a proper size in the menu strip: the glow no longer shrinks them.
 
 - Cursorchains, cursorbits and cursor emitters hang from, orbit and drift off your mouse cursor, with a 3D rig editor.
 - Nothing is pre-loaded: import the .crig collection attached to this release (or your own .crig files).

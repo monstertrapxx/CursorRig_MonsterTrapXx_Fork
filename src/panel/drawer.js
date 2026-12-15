@@ -80,7 +80,11 @@ export function createDrawer({ host, scroller, api, quality = 1 }) {
     try { if (e.sim) e.view.update(e.sim); } catch (_) {}
     e.view.root.updateMatrixWorld(true);
     e.view.root.traverse((o) => { if (o.isSkinnedMesh && o.skeleton) o.skeleton.update(); });
+    // glow halos (sprites) are left out of the measurement: a big soft glow must not shrink the charm; they are put straight back afterwards
+    const halos = []; e.view.root.traverse((o) => { if (o.isSprite && o.parent) halos.push([o, o.parent]); });
+    halos.forEach(([o, p]) => p.remove(o));
     const box = new THREE.Box3().setFromObject(e.view.root, true);
+    halos.forEach(([o, p]) => p.add(o));
     if (box.isEmpty()) { e.s = 30; e.anchorY = RAIL + 30; e.view.root.visible = !!e.ready; return; }
     const room = Math.max(40, H - RAIL - LABEL);
     if (e.orbit) {

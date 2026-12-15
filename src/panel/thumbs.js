@@ -69,16 +69,6 @@ async function render(raw) {
     cam.lookAt(c.x, cy, 0);
     renderer.render(scene, cam);
     url = renderer.domElement.toDataURL('image/png');
-    if (all.some((a) => a.glow > 0)) {   // TEMPORARY diagnostic stamp for glowing charms (to be removed): shows what the icon framing measured
-      try {
-        const c2 = document.createElement('canvas'); c2.width = c2.height = SIZE; const g = c2.getContext('2d');
-        g.drawImage(renderer.domElement, 0, 0); g.fillStyle = '#fff'; g.font = 'bold 13px monospace';
-        g.fillText('v0.2.6 f' + focus.length, 3, 13);
-        g.fillText('box ' + sz.x.toFixed(2) + 'x' + sz.y.toFixed(2), 3, 28);
-        g.fillText('sk' + (view.skins || []).length + ' side ' + side.toFixed(2), 3, 43);
-        url = c2.toDataURL('image/png');
-      } catch {}
-    }
   }
   view.dispose();
   return url;
